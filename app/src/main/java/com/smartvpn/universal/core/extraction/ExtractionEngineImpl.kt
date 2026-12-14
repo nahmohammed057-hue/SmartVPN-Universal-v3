@@ -191,7 +191,7 @@ class ExtractionEngineImpl(
             return input
         }
         return try {
-            val compact = input.replace("\s+".toRegex(), "")
+            val compact = input.replace("""\s+""".toRegex(), "")
             val decoded = String(Base64.decode(compact, Base64.DEFAULT), Charsets.UTF_8)
             if (decoded.contains("://") || decoded.contains("[Interface]")) decoded else input
         } catch (_: Exception) {
